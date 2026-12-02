@@ -5,6 +5,7 @@
 // - Panel API'ye bağlı olduğu için statik yayında yer almaz.
 // - PWA manifesti panel içindir (start_url: /panel), kaldırılır.
 // - Kök layout'taki force-dynamic, statik dışa aktarımla uyumsuzdur.
+// - robots.txt ve sitemap.xml route'ları statik dışa aktarımda force-static ister.
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,4 +32,9 @@ if (updated === layout) {
 }
 writeFileSync(layoutPath, updated);
 
-console.log('Statik dışa aktarım hazır: panel ve manifest çıkarıldı, layout force-static.');
+for (const file of ['robots.ts', 'sitemap.ts']) {
+  const filePath = join(app, file);
+  writeFileSync(filePath, `export const dynamic = 'force-static';\n${readFileSync(filePath, 'utf8')}`);
+}
+
+console.log('Statik dışa aktarım hazır: panel ve manifest çıkarıldı, layout/robots/sitemap force-static.');

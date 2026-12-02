@@ -50,7 +50,7 @@ pnpm lint; pnpm typecheck; pnpm test; pnpm build
 
 ## GitHub Pages (tanıtım sitesi)
 
-Tanıtım sitesi her `main` gönderiminde statik olarak yayınlanır: https://bkrtskn-pixel.github.io/OTO-YIKAMA/
+Tanıtım sitesi her `main` gönderiminde statik olarak yayınlanır: https://bkrtskn.github.io/OTO-YIKAMA/
 
 - İş akışı: `.github/workflows/pages.yml` (tek seferlik ayar: Settings → Pages → Source: **GitHub Actions**)
 - Statik yayında API ve veritabanı yoktur; işletme bilgileri `apps/web/src/content/static-site.ts` dosyasından okunur.

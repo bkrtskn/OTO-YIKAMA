@@ -1,6 +1,6 @@
 name: GitHub Pages
 
-# Tanıtım sitesini statik olarak https://bkrtskn-pixel.github.io/OTO-YIKAMA/ adresine yayınlar.
+# Tanıtım sitesini statik olarak https://bkrtskn.github.io/OTO-YIKAMA/ adresine yayınlar.
 # Panel ve API burada yer almaz (sunucu gerektirir). İşletme bilgileri:
 # apps/web/src/content/static-site.ts
 # Tek seferlik ayar: Settings → Pages → Source: "GitHub Actions".

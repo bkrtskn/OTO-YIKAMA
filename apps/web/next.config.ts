@@ -10,7 +10,21 @@ const securityHeaders = [
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
 ];
 
-const nextConfig: NextConfig = {
+// GitHub Pages: STATIC_EXPORT=1 ile sadece tanıtım sitesi statik HTML olarak üretilir
+// (.github/workflows/pages.yml). Normal build/Docker davranışı değişmez.
+const STATIC_EXPORT = process.env.STATIC_EXPORT === '1';
+
+const staticExportConfig: NextConfig = {
+  output: 'export',
+  basePath: process.env.PAGES_BASE_PATH ?? '',
+  trailingSlash: true,
+  images: { unoptimized: true },
+  poweredByHeader: false,
+  reactStrictMode: true,
+  eslint: { ignoreDuringBuilds: true },
+};
+
+const serverConfig: NextConfig = {
   output: 'standalone',
   // Monorepo: standalone çıktısı workspace paketlerini de içersin
   outputFileTracingRoot: path.resolve(process.cwd(), '../..'),
@@ -30,4 +44,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default STATIC_EXPORT ? staticExportConfig : serverConfig;

@@ -48,6 +48,14 @@ pnpm lint; pnpm typecheck; pnpm test; pnpm build
 | `infra` | Docker Compose (geliştirme) — production yapılandırması Faz 17 |
 | `docs` | Mimari dokümanlar ve faz raporları |
 
+## GitHub Pages (tanıtım sitesi)
+
+Tanıtım sitesi her `main` gönderiminde statik olarak yayınlanır: https://bkrtskn-pixel.github.io/OTO-YIKAMA/
+
+- İş akışı: `.github/workflows/pages.yml` (tek seferlik ayar: Settings → Pages → Source: **GitHub Actions**)
+- Statik yayında API ve veritabanı yoktur; işletme bilgileri `apps/web/src/content/static-site.ts` dosyasından okunur.
+- Yönetim paneli (`/panel`) sunucu gerektirdiği için Pages'te yer almaz.
+
 ## Mimari dokümanlar
 
 | Dosya | İçerik (istenen 16 çıktı) |

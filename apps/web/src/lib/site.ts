@@ -1,10 +1,17 @@
 import 'server-only';
 import { cache } from 'react';
-import { apiGet } from './api';
+import { STATIC_SITE } from '@/content/static-site';
+import { apiGet, type ApiResult } from './api';
 import type { PublicSite } from './types';
 
+/** GitHub Pages yayını: API yok, işletme bilgileri src/content/static-site.ts'ten gelir. */
+const STATIC_EXPORT = process.env.STATIC_EXPORT === '1';
+
 /** Aynı istek içinde site verisini tek kez çeker (layout + sayfa + metadata). */
-export const getPublicSite = cache(() => apiGet<PublicSite>('/public/site'));
+export const getPublicSite = cache(
+  async (): Promise<ApiResult<PublicSite>> =>
+    STATIC_EXPORT ? { ok: true, data: STATIC_SITE } : apiGet<PublicSite>('/public/site'),
+);
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
 

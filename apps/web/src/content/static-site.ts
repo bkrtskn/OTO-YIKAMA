@@ -10,11 +10,12 @@ export const STATIC_SITE: PublicSite = {
   businessName: 'KUZHAN Oto Yıkama',
   slogan: 'Aracınız ilk günkü gibi parlasın.',
   primaryColor: '#0e7490',
-  phone: null,
-  whatsappPhone: null,
-  email: null,
-  address: null,
-  city: null,
+  phone: '+90 554 498 68 21',
+  whatsappPhone: '+90 554 498 68 21',
+  // Deneme bilgileri: gerçek adres ve e-posta ile değiştirin.
+  email: 'iletisim@example.com',
+  address: 'Örnek Mahallesi, Parlak Sokak No: 12',
+  city: 'Ankara',
   map: null,
   workingHours: {
     mon: { open: '08:30', close: '19:00' },

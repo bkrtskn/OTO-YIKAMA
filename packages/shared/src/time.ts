@@ -43,3 +43,33 @@ export function formatDateTimeTR(instant: Date | string): string {
 export function formatDateTR(instant: Date | string): string {
   return dateFormatter.format(new Date(instant));
 }
+
+const YMD = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+/** "2026-11-26" biçiminde ve takvimde var olan bir gün mü */
+export function isBusinessDate(value: string): boolean {
+  const m = YMD.exec(value);
+  if (!m) return false;
+  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+  return d.toISOString().slice(0, 10) === value;
+}
+
+/** İş günü aritmetiği: addBusinessDays("2026-11-30", 1) => "2026-12-01" */
+export function addBusinessDays(ymd: string, days: number): string {
+  if (!isBusinessDate(ymd)) throw new RangeError(`Geçersiz tarih: ${ymd}`);
+  const d = new Date(`${ymd}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+/** İki iş günü arasındaki gün sayısı (dahil): ("2026-11-01","2026-11-30") => 30 */
+export function businessDaySpan(from: string, to: string): number {
+  if (!isBusinessDate(from) || !isBusinessDate(to)) throw new RangeError('Geçersiz tarih aralığı');
+  return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000) + 1;
+}
+
+/** Haftanın Pazartesi günü (iş günü cinsinden) */
+export function startOfBusinessWeek(ymd: string): string {
+  const dow = new Date(`${ymd}T00:00:00Z`).getUTCDay(); // 0 = Pazar
+  return addBusinessDays(ymd, -((dow + 6) % 7));
+}

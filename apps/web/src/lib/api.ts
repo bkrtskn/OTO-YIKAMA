@@ -46,3 +46,32 @@ export async function apiGet<T>(path: string, init?: RequestInit): Promise<ApiRe
     };
   }
 }
+
+/** Sunucu tarafı yazma isteği (Server Action'lardan çağrılır). */
+export async function apiSend<T>(
+  method: 'POST' | 'PATCH' | 'PUT' | 'DELETE',
+  path: string,
+  body?: unknown,
+): Promise<ApiResult<T> & { fields?: { path: string; message: string }[] }> {
+  try {
+    const res = await fetch(`${API_BASE}${path}`, {
+      method,
+      cache: 'no-store',
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+    const json = (await res.json().catch(() => null)) as
+      | (T & { error?: { code: string; message: string; details?: { fields?: { path: string; message: string }[] } } })
+      | null;
+    if (!res.ok) {
+      return {
+        ok: false,
+        error: new ApiError(res.status, json?.error?.code ?? 'HTTP_ERROR', json?.error?.message ?? `Sunucu hatası (${res.status})`),
+        fields: json?.error?.details?.fields,
+      };
+    }
+    return { ok: true, data: json as T };
+  } catch {
+    return { ok: false, error: new ApiError(0, 'API_UNREACHABLE', 'API sunucusuna ulaşılamıyor.') };
+  }
+}

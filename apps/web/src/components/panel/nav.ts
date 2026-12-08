@@ -1,4 +1,4 @@
-import { Activity, LayoutDashboard, type LucideIcon } from 'lucide-react';
+import { Activity, BarChart3, Car, LayoutDashboard, Tags, Wallet, type LucideIcon } from 'lucide-react';
 
 export interface NavItem {
   href: string;
@@ -19,6 +19,21 @@ export interface NavGroup {
 export const PANEL_NAV: NavGroup[] = [
   {
     items: [{ href: '/panel', label: 'Genel bakış', icon: LayoutDashboard }],
+  },
+  {
+    label: 'Operasyon',
+    items: [{ href: '/panel/araclar', label: 'Araç giriş / çıkış', icon: Car }],
+  },
+  {
+    label: 'Muhasebe',
+    items: [
+      { href: '/panel/raporlar', label: 'Raporlar', icon: BarChart3 },
+      { href: '/panel/cari', label: 'Cari hesaplar', icon: Wallet },
+    ],
+  },
+  {
+    label: 'Tanımlar',
+    items: [{ href: '/panel/hizmetler', label: 'Hizmetler ve fiyatlar', icon: Tags }],
   },
   {
     label: 'Sistem',

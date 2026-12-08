@@ -3,6 +3,11 @@ import { ConfigModule } from '@nestjs/config';
 import { LoggerModule } from 'nestjs-pino';
 import { validateEnv } from './config/env';
 import { PrismaModule } from './infra/prisma/prisma.module';
+import { ActorModule } from './modules/actor/actor.module';
+import { CatalogModule } from './modules/catalog/catalog.module';
+import { FinanceModule } from './modules/finance/finance.module';
+import { OrdersModule } from './modules/orders/orders.module';
+import { ReportsModule } from './modules/reports/reports.module';
 import { SystemModule } from './modules/system/system.module';
 import { WebsiteModule } from './modules/website/website.module';
 
@@ -25,8 +30,13 @@ import { WebsiteModule } from './modules/website/website.module';
       },
     }),
     PrismaModule,
+    ActorModule,
     SystemModule,
     WebsiteModule,
+    CatalogModule,
+    FinanceModule,
+    OrdersModule,
+    ReportsModule,
   ],
 })
 export class AppModule {}

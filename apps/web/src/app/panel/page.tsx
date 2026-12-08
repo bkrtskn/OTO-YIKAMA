@@ -1,24 +1,30 @@
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, Circle, ShieldAlert } from 'lucide-react';
-import { formatDateTR } from '@kuzhan/shared';
+import { formatDateTR, formatTRY, toBusinessDate } from '@kuzhan/shared';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { PageHeader } from '@/components/panel/page-header';
 import { apiGet } from '@/lib/api';
-import type { HealthResult } from '@/lib/types';
+import type { HealthResult, ReportSummary } from '@/lib/types';
 
 export const metadata = { title: 'Genel bakış' };
 
-const PHASES: { no: number; title: string; done: boolean }[] = [
-  { no: 1, title: 'Altyapı, veritabanı, tasarım sistemi', done: true },
-  { no: 2, title: 'Giriş, roller ve yetkiler, audit log', done: false },
-  { no: 3, title: 'Dashboard (gerçek verilerle)', done: false },
-  { no: 4, title: 'Müşteri ve araç yönetimi', done: false },
-  { no: 5, title: 'Araç kabul ve durum takibi', done: false },
+const PHASES: { title: string; done: boolean }[] = [
+  { title: 'Altyapı, veritabanı, tasarım sistemi', done: true },
+  { title: 'Araç giriş / çıkış ve durum takibi (temel)', done: true },
+  { title: 'Tahsilat, iade, cari hesap (temel)', done: true },
+  { title: 'Muhasebe ve araç raporları (temel)', done: true },
+  { title: 'Giriş, roller ve yetkiler', done: false },
+  { title: 'Kasa gün sonu ve giderler', done: false },
+  { title: 'Müşteri yönetimi, WhatsApp bildirimleri', done: false },
 ];
 
 export default async function DashboardPage() {
-  const health = await apiGet<HealthResult>('/system/health');
+  const today = toBusinessDate(new Date());
+  const [health, summary] = await Promise.all([
+    apiGet<HealthResult>('/system/health'),
+    apiGet<ReportSummary>(`/reports/summary?from=${today}&to=${today}`),
+  ]);
 
   return (
     <>
@@ -33,10 +39,26 @@ export default async function DashboardPage() {
       >
         <ShieldAlert className="mt-0.5 size-5 shrink-0" aria-hidden />
         <p>
-          <strong className="font-semibold">Geliştirme sürümü.</strong> Giriş ve yetki sistemi Faz 2&apos;de
-          eklenecek. Bu sürüm gerçek müşteri verisiyle veya herkese açık bir sunucuda kullanılmamalıdır.
+          <strong className="font-semibold">Geliştirme sürümü.</strong> Giriş ve yetki sistemi henüz yok: panele
+          erişen herkes kayıt ve ödeme girebilir. İnternete açık bir sunucuda gerçek verilerle kullanmayın.
         </p>
       </div>
+
+      {summary.ok && (
+        <Link href="/panel/raporlar" className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Bugünün raporu">
+          {[
+            ['İçeride', String(summary.data.snapshot.activeCount)],
+            ['Bugün giren / çıkan', `${summary.data.totals.acceptedCount} / ${summary.data.totals.deliveredCount}`],
+            ['Bugün ciro', formatTRY(summary.data.totals.revenueKurus)],
+            ['Bugün tahsilat', formatTRY(summary.data.totals.collectionKurus)],
+          ].map(([label, value]) => (
+            <Card key={label} className="p-4 transition-colors hover:border-brand">
+              <p className="text-xs font-medium text-slate-500">{label}</p>
+              <p className="text-xl font-semibold tabular-nums text-slate-900 sm:text-2xl">{value}</p>
+            </Card>
+          ))}
+        </Link>
+      )}
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         <Card>
@@ -82,21 +104,21 @@ export default async function DashboardPage() {
             <div>
               <CardTitle>Geliştirme durumu</CardTitle>
               <CardDescription>
-                Araç, ciro ve müşteri kartları ilgili modüller tamamlandıkça gerçek verilerle burada yer alacak.
+                Tamamlanan ve sıradaki modüller.
               </CardDescription>
             </div>
           </CardHeader>
           <CardContent>
             <ol className="flex flex-col gap-2.5 text-sm">
               {PHASES.map((p) => (
-                <li key={p.no} className="flex items-center gap-2.5">
+                <li key={p.title} className="flex items-center gap-2.5">
                   {p.done ? (
                     <CheckCircle2 className="size-5 shrink-0 text-emerald-600" aria-label="Tamamlandı" />
                   ) : (
                     <Circle className="size-5 shrink-0 text-slate-300" aria-label="Bekliyor" />
                   )}
                   <span className={p.done ? 'text-slate-900' : 'text-slate-500'}>
-                    Faz {p.no} — {p.title}
+                    {p.title}
                   </span>
                 </li>
               ))}

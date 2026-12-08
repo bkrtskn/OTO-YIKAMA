@@ -67,9 +67,9 @@ export function PanelShell({ businessName, children }: { businessName: string; c
   }, [open]);
 
   return (
-    <div className="min-h-dvh lg:pl-72">
+    <div className="min-h-dvh lg:pl-72 print:pl-0">
       {/* Masaüstü sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-72 flex-col bg-slate-900 px-4 py-5 lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-72 flex-col bg-slate-900 px-4 py-5 lg:flex print:hidden">
         <Link href="/panel" className="mb-8 px-2 text-white">
           <BrandMark name={businessName} inverted />
         </Link>
@@ -78,7 +78,7 @@ export function PanelShell({ businessName, children }: { businessName: string; c
       </aside>
 
       {/* Mobil üst çubuk */}
-      <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-slate-200 bg-white/95 px-4 backdrop-blur lg:hidden">
+      <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-slate-200 bg-white/95 px-4 backdrop-blur lg:hidden print:hidden">
         <button
           type="button"
           onClick={() => setOpen(true)}

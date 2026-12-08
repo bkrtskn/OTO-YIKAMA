@@ -6,7 +6,7 @@ import { formatTRY } from '@kuzhan/shared';
 import type { OrderListItem } from '@/lib/types';
 import { transitionAction } from '../_lib/actions';
 import { FormMessage, SubmitButton, initialActionState } from '../_components/form';
-import { TRANSITION_ACTION_LABELS } from '../_components/status';
+import { TRANSITION_ACTION_LABELS } from '@/components/ops/status';
 
 /**
  * Kart üzerindeki tek dokunuşluk ileri durum butonları. Gerekçe isteyen

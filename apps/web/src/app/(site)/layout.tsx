@@ -27,11 +27,16 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
           <p>
             © {year} {name}
           </p>
-          {site.ok && site.data.phone && (
-            <a href={`tel:${site.data.phone.replace(/\s/g, '')}`} className="hover:text-slate-900">
-              {site.data.phone}
-            </a>
-          )}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {site.ok && site.data.phone && (
+              <a href={`tel:${site.data.phone.replace(/\s/g, '')}`} className="hover:text-slate-900">
+                {site.data.phone}
+              </a>
+            )}
+            <Link href="/yonetim" className="hover:text-slate-900" rel="nofollow">
+              İşletme girişi
+            </Link>
+          </div>
         </div>
       </footer>
 

@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: '*',
         allow: '/',
         // Panel ve kişiye özel token sayfaları asla indekslenmez
-        disallow: ['/panel', '/takip/', '/anket/', '/abonelik/', '/api/'],
+        disallow: ['/panel', '/yonetim', '/takip/', '/anket/', '/abonelik/', '/api/'],
       },
     ],
     sitemap: `${base}/sitemap.xml`,

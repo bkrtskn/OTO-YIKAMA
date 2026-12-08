@@ -6,13 +6,13 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Menu, X } from 'lucide-react';
 import { BrandMark } from '@/components/brand-mark';
 import { cn } from '@/lib/cn';
-import { PANEL_NAV } from './nav';
+import { PANEL_NAV, type NavGroup } from './nav';
 
-function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
+function NavLinks({ nav, homeHref, onNavigate }: { nav: NavGroup[]; homeHref: string; onNavigate?: () => void }) {
   const pathname = usePathname();
   return (
     <nav className="flex flex-col gap-6" aria-label="Panel menüsü">
-      {PANEL_NAV.map((group, gi) => (
+      {nav.map((group, gi) => (
         <div key={gi} className="flex flex-col gap-1">
           {group.label && (
             <p className="px-3 pb-1 text-xs font-medium uppercase tracking-wider text-slate-400">
@@ -20,7 +20,7 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
             </p>
           )}
           {group.items.map((item) => {
-            const active = item.href === '/panel' ? pathname === '/panel' : pathname.startsWith(item.href);
+            const active = item.href === homeHref ? pathname === homeHref : pathname.startsWith(item.href);
             const Icon = item.icon;
             return (
               <Link
@@ -46,7 +46,20 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-export function PanelShell({ businessName, children }: { businessName: string; children: ReactNode }) {
+export function PanelShell({
+  businessName,
+  children,
+  nav = PANEL_NAV,
+  homeHref = '/panel',
+  footer,
+}: {
+  businessName: string;
+  children: ReactNode;
+  nav?: NavGroup[];
+  homeHref?: string;
+  /** Kenar çubuğunun altı (sürüm notu, kilitle butonu vb.) */
+  footer?: ReactNode;
+}) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
@@ -70,11 +83,11 @@ export function PanelShell({ businessName, children }: { businessName: string; c
     <div className="min-h-dvh lg:pl-72 print:pl-0">
       {/* Masaüstü sidebar */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-72 flex-col bg-slate-900 px-4 py-5 lg:flex print:hidden">
-        <Link href="/panel" className="mb-8 px-2 text-white">
+        <Link href={homeHref} className="mb-8 px-2 text-white">
           <BrandMark name={businessName} inverted />
         </Link>
-        <NavLinks />
-        <p className="mt-auto px-3 text-xs text-slate-500">Yönetim paneli · v0.1</p>
+        <NavLinks nav={nav} homeHref={homeHref} />
+        <div className="mt-auto px-3 text-xs text-slate-500">{footer ?? 'Yönetim paneli · v0.1'}</div>
       </aside>
 
       {/* Mobil üst çubuk */}
@@ -89,7 +102,7 @@ export function PanelShell({ businessName, children }: { businessName: string; c
         >
           <Menu className="size-6" />
         </button>
-        <Link href="/panel" className="min-w-0 text-slate-900">
+        <Link href={homeHref} className="min-w-0 text-slate-900">
           <BrandMark name={businessName} />
         </Link>
       </header>
@@ -124,7 +137,8 @@ export function PanelShell({ businessName, children }: { businessName: string; c
               <X className="size-6" />
             </button>
           </div>
-          <NavLinks onNavigate={() => setOpen(false)} />
+          <NavLinks nav={nav} homeHref={homeHref} onNavigate={() => setOpen(false)} />
+          {footer && <div className="mt-auto px-3 pt-6 text-xs text-slate-500">{footer}</div>}
         </aside>
       </div>
 

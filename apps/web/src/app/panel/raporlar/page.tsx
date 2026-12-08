@@ -16,7 +16,7 @@ import { PageHeader } from '@/components/panel/page-header';
 import { apiGet } from '@/lib/api';
 import { cn } from '@/lib/cn';
 import type { ReportSummary, VehicleMovements } from '@/lib/types';
-import { PaymentStatusBadge } from '../_components/status';
+import { PaymentStatusBadge } from '@/components/ops/status';
 import { ReportToolbar } from './report-toolbar';
 
 export const metadata = { title: 'Raporlar' };

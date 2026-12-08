@@ -13,7 +13,7 @@ import {
   IdempotencyField,
   useFormAction,
 } from '../../_components/form';
-import { TRANSITION_ACTION_LABELS } from '../../_components/status';
+import { TRANSITION_ACTION_LABELS } from '@/components/ops/status';
 
 const kurusToInput = (k: number) => (k / 100).toFixed(2).replace('.', ',');
 

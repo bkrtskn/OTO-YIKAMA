@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start --port 3000",
     "typecheck": "tsc --noEmit",
-    "test": "echo \"web: unit test yok (E2E Faz 2+'da Playwright ile)\""
+    "test": "vitest run"
   },
   "dependencies": {
     "@kuzhan/shared": "workspace:*",
@@ -26,6 +26,7 @@
     "@types/react-dom": "^19.0.0",
     "postcss": "^8.4.49",
     "tailwindcss": "^4.0.0",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.0"
   }
 }

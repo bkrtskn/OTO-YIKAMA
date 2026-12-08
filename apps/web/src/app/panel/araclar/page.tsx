@@ -7,7 +7,7 @@ import { ApiErrorState } from '@/components/panel/api-error-state';
 import { PageHeader } from '@/components/panel/page-header';
 import { apiGet } from '@/lib/api';
 import type { OrderBoard, OrderListItem } from '@/lib/types';
-import { OrderStatusBadge, PaymentStatusBadge } from '../_components/status';
+import { OrderStatusBadge, PaymentStatusBadge } from '@/components/ops/status';
 import { QuickActions } from './quick-actions';
 
 export const metadata = { title: 'Araç giriş / çıkış' };

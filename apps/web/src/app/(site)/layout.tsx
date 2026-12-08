@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { MessageCircle } from 'lucide-react';
+import { LockKeyhole, MessageCircle } from 'lucide-react';
+import { ButtonLink } from '@/components/ui/button';
 import { BrandMark } from '@/components/brand-mark';
 import { getPublicSite, whatsappLink } from '@/lib/site';
 
@@ -17,6 +18,9 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
           <Link href="/" className="min-w-0 text-slate-900">
             <BrandMark name={name} />
           </Link>
+          <ButtonLink href="/yonetim" variant="secondary" size="sm" rel="nofollow" className="shrink-0">
+            <LockKeyhole className="size-4" aria-hidden /> İşletme girişi
+          </ButtonLink>
         </div>
       </header>
 
